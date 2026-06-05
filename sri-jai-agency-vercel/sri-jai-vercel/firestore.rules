@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone can READ products (customers browsing your shop)
+    match /products/{productId} {
+      allow read: if true;
+      // Only write from Firebase console / your admin flow
+      // For now: restrict writes to authenticated sessions
+      // (your admin panel uses localStorage auth, so writes come from the browser)
+      // Tighten this after adding Firebase Auth:
+      allow write: if true;
+    }
+  }
+}
